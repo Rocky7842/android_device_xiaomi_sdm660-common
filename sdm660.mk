@@ -121,10 +121,6 @@ PRODUCT_PACKAGES += \
 
 $(call soong_config_set,libcameraservice,ext_lib,//$(LOCAL_PATH):libcameraservice_extension.xiaomi_sdm660)
 
-# Configstore
-PRODUCT_PACKAGES += \
-    disable_configstore
-
 # Component overrides
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/component-overrides.xml:$(TARGET_COPY_OUT_VENDOR)/etc/sysconfig/component-overrides.xml
