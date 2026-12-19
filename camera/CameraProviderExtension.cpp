@@ -7,10 +7,15 @@
 
 #include <fstream>
 
-#define TORCH_BRIGHTNESS "/sys/devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-03/800f000.qcom,spmi:qcom,pm660l@3:qcom,leds@d300/leds/led:torch_0/brightness"
-#define TORCH_MAX_BRIGHTNESS "/sys/devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-03/800f000.qcom,spmi:qcom,pm660l@3:qcom,leds@d300/leds/led:torch_0/max_brightness"
+#define TORCH_BRIGHTNESS "brightness"
+#define TORCH_MAX_BRIGHTNESS "max_brightness"
 #define TORCH_DEFAULT_BRIGHTNESS 100
 #define TOGGLE_SWITCH "/sys/devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-03/800f000.qcom,spmi:qcom,pm660l@3:qcom,leds@d300/leds/led:switch_0/brightness"
+
+static const std::string kTorchLedPaths[] = {
+        "/sys/devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-03/800f000.qcom,spmi:qcom,pm660l@3:qcom,leds@d300/leds/led:torch_0",
+        "/sys/devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-03/800f000.qcom,spmi:qcom,pm660l@3:qcom,leds@d300/leds/led:torch_1",
+};
 
 /**
  * Write value to path and close file.
@@ -46,16 +51,22 @@ int32_t getTorchDefaultStrengthLevelExt() {
 }
 
 int32_t getTorchMaxStrengthLevelExt() {
-    return get(TORCH_MAX_BRIGHTNESS, 0);
+    // Both torch LEDs share the same maximum value on sdm660 devices.
+    auto node = kTorchLedPaths[0] + "/" + TORCH_MAX_BRIGHTNESS;
+    return get(node, 0);
 }
 
 int32_t getTorchStrengthLevelExt() {
-    return get(TORCH_BRIGHTNESS, 0);
+    auto node = kTorchLedPaths[0] + "/" + TORCH_BRIGHTNESS;
+    return get(node, 0);
 }
 
 void setTorchStrengthLevelExt(int32_t torchStrength, bool enabled) {
     set(TOGGLE_SWITCH, 0);
-    set(TORCH_BRIGHTNESS, torchStrength);
+    for (const auto& path : kTorchLedPaths) {
+        auto node = path + "/" + TORCH_BRIGHTNESS;
+        set(node, torchStrength);
+    }
     if (enabled)
         set(TOGGLE_SWITCH, 255);
 }
