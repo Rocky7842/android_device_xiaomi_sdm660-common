@@ -9,6 +9,7 @@
 
 #define TORCH_BRIGHTNESS "/sys/devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-03/800f000.qcom,spmi:qcom,pm660l@3:qcom,leds@d300/leds/led:torch_0/brightness"
 #define TORCH_MAX_BRIGHTNESS "/sys/devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-03/800f000.qcom,spmi:qcom,pm660l@3:qcom,leds@d300/leds/led:torch_0/max_brightness"
+#define TORCH_DEFAULT_BRIGHTNESS 100
 #define TOGGLE_SWITCH "/sys/devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-03/800f000.qcom,spmi:qcom,pm660l@3:qcom,leds@d300/leds/led:switch_0/brightness"
 
 /**
@@ -41,7 +42,7 @@ bool supportsSetTorchModeExt() {
 }
 
 int32_t getTorchDefaultStrengthLevelExt() {
-    return getTorchMaxStrengthLevelExt();
+    return TORCH_DEFAULT_BRIGHTNESS;
 }
 
 int32_t getTorchMaxStrengthLevelExt() {
