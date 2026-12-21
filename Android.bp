@@ -14,3 +14,9 @@ install_symlink {
     installed_location: "firmware/wlan/qca_cld/wlan_mac.bin",
     symlink_target: "/mnt/vendor/persist/wlan_mac.bin",
 }
+
+vintf_fragment {
+    name: "vendor.dolby.media.c2@1.0-service.xml",
+    src: "vintf/vendor.dolby.media.c2@1.0-service.xml",
+    device_specific: true,
+}
